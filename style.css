@@ -1,0 +1,87 @@
+/* ===== CORES E FONTES: mude aqui para trocar o visual ===== */
+:root {
+  --fundo: #111;
+  --fundo-cartao: #222;
+  --laranja: #ff6a1a;
+  --amarelo: #ffc928;
+  --texto: #fff;
+  --bege: #e9dcc3;
+  --fonte-titulo: 'Anton', sans-serif;
+  --fonte-texto: 'Nunito Sans', sans-serif;
+}
+
+/* ===== BASE ===== */
+* { box-sizing: border-box; }
+html { scroll-behavior: smooth; scroll-padding-top: 80px; } /* rolagem suave */
+body { margin: 0; background: var(--fundo); color: var(--texto); font-family: var(--fonte-texto); line-height: 1.6; }
+h1, h2, h3, .logo { font-family: var(--fonte-titulo); font-weight: 400; letter-spacing: 1px; margin: 0 0 .5rem; }
+h1 { font-size: clamp(2.4rem, 7vw, 4.2rem); line-height: 1.05; }
+h2 { font-size: 2rem; color: var(--amarelo); }
+img { max-width: 100%; border-radius: 12px; display: block; }
+a { color: inherit; }
+
+/* ===== BOTÕES (grandes para o celular) ===== */
+.botao { display: inline-block; background: var(--laranja); color: #fff; border: 0; border-radius: 8px;
+  padding: 14px 28px; font: 700 1rem var(--fonte-texto); text-decoration: none; cursor: pointer; min-height: 48px; }
+.botao:hover { background: var(--amarelo); color: #111; }
+.botao-pequeno { padding: 10px 18px; min-height: 0; }
+
+/* ===== CABEÇALHO ===== */
+.cabecalho { position: fixed; top: 0; left: 0; right: 0; z-index: 10; display: flex; align-items: center;
+  justify-content: space-between; gap: 12px; padding: 12px 5%; background: #000d; backdrop-filter: blur(6px); }
+.logo { font-size: 1.4rem; color: var(--laranja); text-decoration: none; }
+.menu { display: flex; gap: 18px; }
+.menu a { text-decoration: none; color: var(--bege); }
+.menu a:hover { color: var(--amarelo); }
+.botao-menu { display: none; background: none; border: 0; color: #fff; font-size: 1.8rem; cursor: pointer; }
+
+/* ===== HERO ===== */
+.hero { display: grid; grid-template-columns: 1fr 1fr; gap: 32px; align-items: center; padding: 120px 5% 60px; }
+.hero p { color: var(--bege); font-size: 1.1rem; }
+.avaliacao { color: var(--amarelo) !important; margin-top: 16px; }
+
+/* ===== SEÇÕES E CARTÕES ===== */
+.secao { padding: 56px 5%; max-width: 1100px; margin: 0 auto; }
+.grade { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 16px; margin-top: 16px; }
+.cartao { background: var(--fundo-cartao); border-radius: 12px; padding: 20px; margin: 0; }
+.cartao h3 { color: var(--laranja); }
+.cartao p { color: var(--bege); margin: 0 0 8px; }
+.cartao footer { color: var(--amarelo); font-size: .9rem; }
+.preco { color: var(--amarelo); font-weight: 700; font-size: 1.2rem; }
+
+/* ===== CARDÁPIO ===== */
+input, select, textarea { width: 100%; padding: 12px; margin: 6px 0 12px; border-radius: 8px; border: 1px solid #444;
+  background: #1a1a1a; color: #fff; font: inherit; }
+.filtros { display: flex; flex-wrap: wrap; gap: 8px; }
+.filtros button { background: #2a2a2a; color: var(--bege); border: 0; border-radius: 20px; padding: 10px 16px; cursor: pointer; font: inherit; }
+.filtros button.ativo { background: var(--laranja); color: #fff; }
+
+/* ===== CARRINHO ===== */
+.carrinho { background: #181818; border-radius: 12px; margin-top: 24px; }
+.item-carrinho { display: flex; justify-content: space-between; align-items: center; gap: 8px; padding: 8px 0; border-bottom: 1px solid #333; }
+.item-carrinho button { background: #333; color: #fff; border: 0; border-radius: 6px; width: 36px; height: 36px; cursor: pointer; }
+.total { font-size: 1.3rem; color: var(--amarelo); }
+.aviso { color: var(--amarelo); min-height: 1.5em; }
+
+/* ===== PASSOS, SOBRE, FAQ, STATUS ===== */
+.passos { padding-left: 20px; color: var(--bege); font-size: 1.1rem; }
+.sobre { display: grid; grid-template-columns: 1fr 1fr; gap: 32px; align-items: center; }
+details { background: var(--fundo-cartao); border-radius: 8px; padding: 14px 18px; margin-bottom: 8px; }
+summary { cursor: pointer; font-weight: 700; }
+details p { color: var(--bege); margin-bottom: 0; }
+.status.aberto { color: #4cd964; }
+.status.fechado { color: #ff5c5c; }
+
+/* ===== RODAPÉ E WHATSAPP FLUTUANTE ===== */
+.rodape { text-align: center; padding: 32px 5%; background: #000; color: var(--bege); }
+.whatsapp { position: fixed; right: 16px; bottom: 16px; z-index: 10; background: #25d366; color: #fff; font-weight: 700;
+  text-decoration: none; padding: 14px 20px; border-radius: 30px; }
+
+/* ===== CELULAR E TABLET ===== */
+@media (max-width: 800px) {
+  .hero, .sobre { grid-template-columns: 1fr; }
+  .botao-menu { display: block; }
+  .menu { display: none; position: absolute; top: 100%; left: 0; right: 0; flex-direction: column; background: #000; padding: 16px 5%; }
+  .menu.aberto { display: flex; }
+  .cabecalho .botao-pequeno { display: none; }
+}

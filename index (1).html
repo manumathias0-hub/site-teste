@@ -1,0 +1,151 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>SMASH | Smash artesanal em BRASÍLIA/DF</title>
+  <meta name="description" content="Hambúrguer smash artesanal com pão brioche fresco. Veja o cardápio e peça pelo WhatsApp.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Anton&family=Nunito+Sans:wght@400;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<!-- 1. CABEÇALHO FIXO: logo, menu e botão de pedir -->
+<header class="cabecalho">
+  <a href="#inicio" class="logo">SMASH</a>
+  <nav id="menu" class="menu">
+    <a href="#cardapio">Cardápio</a>
+    <a href="#combos">Combos</a>
+    <a href="#como-pedir">Como pedir</a>
+    <a href="#sobre">Sobre</a>
+    <a href="#faq">Dúvidas</a>
+    <a href="#contato">Contato</a>
+  </nav>
+  <a href="#cardapio" class="botao botao-pequeno">Pedir agora</a>
+  <button id="botao-menu" class="botao-menu" aria-label="Abrir menu">☰</button>
+</header>
+
+<main>
+  <!-- 2. HERO -->
+  <section id="inicio" class="hero">
+    <div class="hero-texto">
+      <h1>Smash na chapa. Sabor que você lembra.</h1>
+      <p>Hambúrguer artesanal em [CIDADE - BAIRRO], feito na hora e com pão brioche fresco.</p>
+      <a href="#cardapio" class="botao">Pedir agora</a>
+      <p class="avaliacao">★★★★★ <strong>4.9</strong> com 500 avaliações</p>
+    </div>
+    <img src="https://images.unsplash.com/photo-1568901346375-23c9450c58cd?w=800&q=80" alt="Hambúrguer smash com queijo derretido e pão brioche">
+  </section>
+
+  <!-- 3. BENEFÍCIOS -->
+  <section class="secao">
+    <h2>Por que pedir aqui</h2>
+    <div class="grade">
+      <div class="cartao"><h3>Smash artesanal</h3><p>Carne prensada na chapa quente, com casquinha crocante.</p></div>
+      <div class="cartao"><h3>Pão brioche fresco</h3><p>Macio e dourado, escolhido para cada hambúrguer.</p></div>
+      <div class="cartao"><h3>Entrega rápida</h3><p>Seu pedido sai quente e chega no tempo certo.</p></div>
+      <div class="cartao"><h3>Ingredientes frescos</h3><p>Alface, tomate e molhos preparados no dia.</p></div>
+    </div>
+  </section>
+
+  <!-- 4. CARDÁPIO: os itens são criados pelo script.js -->
+  <section id="cardapio" class="secao">
+    <h2>Cardápio</h2>
+    <input type="search" id="busca" placeholder="Buscar lanche pelo nome" aria-label="Buscar no cardápio">
+    <div id="filtros" class="filtros"></div>
+    <div id="lista-cardapio" class="grade"></div>
+  </section>
+
+  <!-- CARRINHO -->
+  <section id="carrinho" class="secao carrinho">
+    <h2>Seu pedido</h2>
+    <div id="itens-carrinho"></div>
+    <p class="total">Total: <strong id="total-carrinho">R$ 0,00</strong></p>
+    <label for="nome-cliente">Seu nome</label>
+    <input type="text" id="nome-cliente" placeholder="Como podemos te chamar?">
+    <label for="tipo-entrega">Entrega ou retirada</label>
+    <select id="tipo-entrega">
+      <option value="retirada">Retirada no local</option>
+      <option value="entrega">Entrega</option>
+    </select>
+    <input type="text" id="endereco-cliente" placeholder="Seu endereço de entrega" hidden>
+    <button id="botao-finalizar" class="botao">Finalizar no WhatsApp</button>
+    <p id="aviso-carrinho" class="aviso"></p>
+  </section>
+
+  <!-- 5. COMBOS: criados pelo script.js -->
+  <section id="combos" class="secao">
+    <h2>Combos da semana</h2>
+    <div id="lista-combos" class="grade"></div>
+  </section>
+
+  <!-- 6. COMO FUNCIONA -->
+  <section id="como-pedir" class="secao">
+    <h2>Como pedir</h2>
+    <ol class="passos">
+      <li><strong>Escolha</strong> seus lanches no cardápio e adicione ao pedido.</li>
+      <li><strong>Informe</strong> seu nome e se é entrega ou retirada.</li>
+      <li><strong>Envie</strong> pelo WhatsApp e aguarde a confirmação.</li>
+    </ol>
+  </section>
+
+  <!-- 7. SOBRE -->
+  <section id="sobre" class="secao sobre">
+    <img src="https://images.unsplash.com/photo-1573080496219-bb080dd4f877?w=800&q=80" alt="Porção de batatas fritas rústicas com tempero">
+    <div>
+      <h2>Nossa história</h2>
+      <!-- TROQUE este texto pela história real da sua hamburgueria -->
+      <p>[Conte aqui como a hamburgueria começou, quem faz os lanches e o que torna o seu smash especial.]</p>
+    </div>
+  </section>
+
+  <!-- 8. DEPOIMENTOS (exemplos: troque por avaliações reais) -->
+  <section class="secao">
+    <h2>Quem provou, aprovou</h2>
+    <div class="grade">
+      <blockquote class="cartao"><p>Melhor smash da região, carne no ponto e pão macio.</p><footer>Cliente 1 · ★★★★★</footer></blockquote>
+      <blockquote class="cartao"><p>Chegou quente e rápido. Já virou meu pedido de fim de semana.</p><footer>Cliente 2 · ★★★★★</footer></blockquote>
+      <blockquote class="cartao"><p>O Veggie Burger me surpreendeu. Muito saboroso.</p><footer>Cliente 3 · ★★★★☆</footer></blockquote>
+    </div>
+  </section>
+
+  <!-- 9. FAQ -->
+  <section id="faq" class="secao">
+    <h2>Perguntas frequentes</h2>
+    <details><summary>Vocês fazem delivery?</summary><p>[iFood e retirada no local / só retirada]</p></details>
+    <details><summary>Qual o ticket médio?</summary><p>[R$ 35 a R$ 60] por pessoa.</p></details>
+    <details><summary>Quais as formas de pagamento?</summary><p>[Informe: Pix, cartão, dinheiro...]</p></details>
+    <details><summary>Como funciona a retirada?</summary><p>Faça o pedido pelo WhatsApp e retire no endereço informado abaixo.</p></details>
+    <details><summary>Qual o horário de funcionamento?</summary><p>Terça a domingo, das 18h às 23h. Segunda fechado.</p></details>
+  </section>
+
+  <!-- 10. LOCALIZAÇÃO E CONTATO -->
+  <section id="contato" class="secao">
+    <h2>Onde estamos</h2>
+    <p>[RUA, NÚMERO, BAIRRO, CIDADE]</p>
+    <p>Terça a domingo, 18h às 23h · <strong id="status-aberto" class="status">...</strong></p>
+    <form id="formulario-contato" novalidate>
+      <label for="contato-nome">Nome</label>
+      <input type="text" id="contato-nome">
+      <label for="contato-mensagem">Mensagem</label>
+      <textarea id="contato-mensagem" rows="4"></textarea>
+      <button type="submit" class="botao">Enviar mensagem</button>
+      <p id="aviso-contato" class="aviso"></p>
+    </form>
+  </section>
+</main>
+
+<!-- 11. RODAPÉ -->
+<footer class="rodape">
+  <p>[NOME DA HAMBURGUERIA] · [CIDADE - BAIRRO]</p>
+  <p>Instagram: [@USUARIO] · WhatsApp: [DDD + NÚMERO]</p>
+  <p>Terça a domingo, 18h às 23h</p>
+</footer>
+
+<!-- Botão flutuante do WhatsApp -->
+<a id="botao-whatsapp" class="whatsapp" aria-label="Chamar no WhatsApp" target="_blank" rel="noopener">WhatsApp</a>
+
+<script src="script.js"></script>
+</body>
+</html>
